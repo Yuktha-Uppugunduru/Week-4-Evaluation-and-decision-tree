@@ -1,0 +1,12 @@
+Walkthrough sample inputs:
+X = [[1, 1], [1, 2], [2, 1], [6, 6], [7, 6], [6, 7]]
+y = ['Group A', 'Group A', 'Group A', 'Group B', 'Group B', 'Group B']
+
+Tree rules:
+|--- feature_1 <= 4.00
+|   |--- class: Group A
+|--- feature_1 >  4.00
+|   |--- class: Group B
+
+Predictions for input [[1.5, 1.5], [6.5, 6.5]]:
+['Group A', 'Group B']

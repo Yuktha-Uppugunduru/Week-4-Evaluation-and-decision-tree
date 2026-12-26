@@ -1,0 +1,60 @@
+WEEK 04 — DECISION TREE EVALUATION
+scikit-learn version: 1.8.0
+Dataset: sklearn.datasets.load_wine (178 rows, 13 features)
+Split: stratified 60% train / 20% development / 20% held-out test
+Random state: 42
+Pipeline: DecisionTreeClassifier; no scaling (trees are scale-insensitive)
+
+DEPTH COMPARISON — 5-FOLD CV ON TRAINING PORTION
+max_depth=1: fold macro-F1=[0.3961, 0.4815, 0.4051, 0.4786, 0.3961], mean=0.4315
+max_depth=3: fold macro-F1=[0.7789, 0.9025, 0.86, 0.9153, 0.8056], mean=0.8525
+max_depth=5: fold macro-F1=[0.7789, 0.8471, 0.9071, 0.9153, 0.8564], mean=0.8610
+
+SHALLOW VS UNRESTRICTED — FIT ON TRAIN, SCORE ON TRAIN/DEVELOPMENT
+shallow (depth=1): train macro-F1=0.5179; development macro-F1=0.5252
+unrestricted (None): train macro-F1=1.0000; development macro-F1=0.9230
+
+GRID SEARCH — DEVELOPMENT FOLDS (TRAIN + DEVELOPMENT ONLY)
+{'tree__max_depth': 1, 'tree__min_samples_leaf': 1}: mean macro-F1=0.5048 (+/- 0.0155)
+{'tree__max_depth': 1, 'tree__min_samples_leaf': 2}: mean macro-F1=0.5048 (+/- 0.0155)
+{'tree__max_depth': 1, 'tree__min_samples_leaf': 4}: mean macro-F1=0.5048 (+/- 0.0155)
+{'tree__max_depth': 3, 'tree__min_samples_leaf': 1}: mean macro-F1=0.9164 (+/- 0.0512)
+{'tree__max_depth': 3, 'tree__min_samples_leaf': 2}: mean macro-F1=0.9103 (+/- 0.0624)
+{'tree__max_depth': 3, 'tree__min_samples_leaf': 4}: mean macro-F1=0.9030 (+/- 0.0504)
+{'tree__max_depth': 5, 'tree__min_samples_leaf': 1}: mean macro-F1=0.9164 (+/- 0.0512)
+{'tree__max_depth': 5, 'tree__min_samples_leaf': 2}: mean macro-F1=0.9039 (+/- 0.0585)
+{'tree__max_depth': 5, 'tree__min_samples_leaf': 4}: mean macro-F1=0.9030 (+/- 0.0504)
+{'tree__max_depth': None, 'tree__min_samples_leaf': 1}: mean macro-F1=0.9164 (+/- 0.0512)
+{'tree__max_depth': None, 'tree__min_samples_leaf': 2}: mean macro-F1=0.9039 (+/- 0.0585)
+{'tree__max_depth': None, 'tree__min_samples_leaf': 4}: mean macro-F1=0.9030 (+/- 0.0504)
+Selected configuration: {'tree__max_depth': 3, 'tree__min_samples_leaf': 1}; CV macro-F1=0.9164
+
+FINAL HELD-OUT TEST EVALUATION
+Accuracy: 0.9444
+Macro F1: 0.9457
+Confusion matrix (rows=true, columns=predicted; classes 0,1,2):
+[[11  1  0]
+ [ 0 14  0]
+ [ 0  1  9]]
+Per-class report:
+              precision    recall  f1-score   support
+
+     class_0     1.0000    0.9167    0.9565        12
+     class_1     0.8750    1.0000    0.9333        14
+     class_2     1.0000    0.9000    0.9474        10
+
+    accuracy                         0.9444        36
+   macro avg     0.9583    0.9389    0.9457        36
+weighted avg     0.9514    0.9444    0.9450        36
+
+Example mistake: test row 1 was truly 'class_2' but predicted 'class_1'. This shows that some wine classes overlap in the measured feature space; a tree's decision boundaries do not perfectly separate every sample.
+
+SEPARATE REGRESSION METRICS EXAMPLE
+y_true=[3.0, -0.5, 2.0, 7.0]
+y_pred=[2.5, 0.0, 2.0, 8.0]
+MAE=0.5000
+MSE=0.3750
+RMSE=0.6124
+R2=0.9486
+
+Tuning note: the final test set was not used for model selection or threshold/depth choices.
